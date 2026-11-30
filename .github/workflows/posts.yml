@@ -2,6 +2,7 @@ name: Build post list
 on:
   push:
     paths: ['blogs/posts/**']
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
