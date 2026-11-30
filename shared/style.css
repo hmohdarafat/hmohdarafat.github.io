@@ -1,8 +1,8 @@
 body { margin: 0; background: #000; color: #fff; font-family: Arial, sans-serif; font-size: 16px; }
-header { position: fixed; top: 0; left: 0; right: 0; background: #000; text-align: center; padding: 15px 0; }
-header h1 { margin: 0 0 10px 0; font-size: 28px; }
-nav a { margin: 0 12px; color: #fff; text-decoration: underline; }
-main { padding: 140px 20px 40px; max-width: 600px; margin: 0 auto; text-align: center; }
+header { position: fixed; top: 0; left: 0; right: 0; background: #000; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+header h1 { margin: 0; font-size: 28px; text-align: left; }
+nav a { margin-left: 20px; color: #fff; text-decoration: underline; }
+main { padding: 100px 20px 40px; max-width: 600px; margin: 0 auto; text-align: center; }
 main.center { min-height: 100vh; box-sizing: border-box; max-width: none; display: flex; justify-content: center; align-items: center; padding-top: 0; }
 main a { color: #fff; text-decoration: underline; }
 .item { margin-bottom: 20px; }
