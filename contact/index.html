@@ -1,13 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>contact me</title>
-  <link rel="stylesheet" href="/shared/style.css">
-</head>
-<body>
-  <script src="/shared/header.js"></script>
-  <main class="center"><p>hmohdarafat@gmail.com</p></main>
-</body>
-</html>
+<main class="center">
+  <div>
+    <p id="email">hmohdarafat@gmail.com</p>
+    <a href="#" id="copy" class="copy">Copy</a>
+  </div>
+</main>
+<script>
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async e => {
+    e.preventDefault();
+    await navigator.clipboard.writeText(document.getElementById('email').textContent);
+    btn.textContent = 'Copied';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  });
+</script>

@@ -10,3 +10,4 @@ main a { color: #fff; text-decoration: underline; }
 .line { flex: 1; height: 0; border-top: 1px solid #fff; margin: 0 10px; }
 .item small { white-space: nowrap; }
 #more { display: none; }
+.copy { display: inline-block; margin-top: 12px; padding: 4px 14px; border: 3px solid #fff; outline: 1px solid #fff; outline-offset: 4px; text-decoration: none; }
