@@ -1,6 +1,3 @@
-const onGithub = location.hostname.endsWith('.github.io');
-const REPO = onGithub ? location.hostname : 'yourusername.github.io';
-const USER = REPO.split('.')[0];
 const PER_PAGE = 50;
 
 const list = document.getElementById('list');
@@ -9,13 +6,8 @@ let files = [];
 let shown = 0;
 
 async function init() {
-  const res = await fetch(`https://api.github.com/repos/${USER}/${REPO}/contents/blogs/posts`);
-  const data = await res.json();
-  files = data
-    .map(f => f.name)
-    .filter(n => /^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}_.+\.html$/.test(n))
-    .sort()
-    .reverse();
+  const res = await fetch('/blogs/posts.json');
+  files = (await res.json()).sort().reverse();
   await loadMore();
 }
 
