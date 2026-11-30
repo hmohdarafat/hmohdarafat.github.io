@@ -5,6 +5,7 @@ nav a { margin-left: 20px; color: #fff; text-decoration: underline; }
 main { padding: 100px 20px 40px; max-width: 600px; margin: 0 auto; text-align: center; }
 main.center { min-height: 100vh; box-sizing: border-box; max-width: none; display: flex; justify-content: center; align-items: center; padding-top: 0; }
 main a { color: #fff; text-decoration: underline; }
-.item { margin-bottom: 20px; }
-.item small { display: block; }
+.item { display: flex; align-items: center; margin-bottom: 12px; }
+.line { flex: 1; height: 0; border-top: 1px solid #fff; margin: 0 10px; }
+.item small { white-space: nowrap; }
 #more { display: none; }

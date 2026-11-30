@@ -36,9 +36,11 @@ async function loadMore() {
     const a = document.createElement('a');
     a.href = '/blogs/posts/' + p.name;
     a.textContent = p.title;
+    const line = document.createElement('span');
+    line.className = 'line';
     const small = document.createElement('small');
     small.textContent = p.date;
-    div.append(a, small);
+    div.append(a, line, small);
     list.appendChild(div);
   });
 
