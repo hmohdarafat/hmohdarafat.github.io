@@ -28,6 +28,7 @@ main.post h3,
 main.post h4 {
   font-family: "Libre Baskerville", "Times New Roman", serif;
   font-weight: 900;
+  text-decoration: underline;
 }
 main.post h1,
 main.post h2 {
