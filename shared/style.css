@@ -3,8 +3,8 @@ body { margin: 0; background: #000087; color: #fff; font-family: "BigBlueTerm", 
 header { position: fixed; top: 0; left: 0; right: 0; background: #000087; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
 header h1 { margin: 0; font-size: 28px; text-align: left; }
 nav a { margin-left: 20px; color: #fff; text-decoration: underline; }
-main { padding: 160px 32px 40px; max-width: 960px; margin: 0 auto; text-align: center; }
-main.center { min-height: 100vh; box-sizing: border-box; max-width: none; display: flex; justify-content: center; align-items: center; padding-top: 0; }
+main { padding: 160px 20px 40px; width: 100%; max-width: none; margin: 0; box-sizing: border-box; text-align: center; }
+main.center { min-height: 100vh; box-sizing: border-box; width: 100%; max-width: none; display: flex; justify-content: center; align-items: center; padding-top: 0; }
 main a { color: #fff; text-decoration: underline; }
 .item { display: flex; align-items: center; margin-bottom: 12px; }
 .line { flex: 1; height: 0; border-top: 1px solid #fff; margin: 0 10px; }
