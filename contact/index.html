@@ -1,15 +1,58 @@
-<main class="center">
-  <div>
-    <p id="email">hmohdarafat@gmail.com</p>
-    <a href="#" id="copy" class="copy">Copy</a>
-  </div>
-</main>
-<script>
-  const btn = document.getElementById('copy');
-  btn.addEventListener('click', async e => {
-    e.preventDefault();
-    await navigator.clipboard.writeText(document.getElementById('email').textContent);
-    btn.textContent = 'Copied';
-    setTimeout(() => btn.textContent = 'Copy', 1500);
-  });
-</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>contact me</title>
+  <link rel="stylesheet" href="/shared/style.css">
+</head>
+<body>
+  <script src="/shared/header.js"></script>
+  <main class="center">
+    <div>
+      <p id="email">hmohdarafat@gmail.com</p>
+      <a href="#" id="copy" class="copy">Copy</a>
+    </div>
+  </main>
+  <script>
+    const btn = document.getElementById('copy');
+    const emailEl = document.getElementById('email');
+    let resetTimer;
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    btn.addEventListener('click', async e => {
+      e.preventDefault();
+      const text = emailEl.textContent.trim();
+      clearTimeout(resetTimer);
+
+      try {
+        const copied = await copyText(text);
+        btn.textContent = copied ? 'Copied' : 'Failed';
+      } catch {
+        btn.textContent = 'Failed';
+      }
+
+      resetTimer = setTimeout(() => {
+        btn.textContent = 'Copy';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
