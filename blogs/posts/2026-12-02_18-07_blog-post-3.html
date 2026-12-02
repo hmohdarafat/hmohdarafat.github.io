@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why I Saw "Laravel Rust" Beta, Thought About It for Five Minutes, and Immediately Went Back to Axum</title>
+  <link rel="stylesheet" href="/shared/style.css">
+</head>
+<body>
+  <script src="/shared/header.js"></script>
+  <main>
+    <h2>Why I Saw "Laravel Rust" Beta, Thought About It for Five Minutes, and Immediately Went Back to Axum</h2>
+    <small>2026-12-02 06:08 PM</small>
+    <p><em>Published on the front lines of <code>cargo check</code> and decoupled frontends</em></p>
+
+    <hr>
+
+    <h3>Act I: Five Minutes of Batteries-Included Daydreaming</h3>
+    <p>For about three hundred seconds—roughly the time it takes to brew a glass of water and watch <code>rustc</code> re-monomorphize half a generic tower service stack—I almost fell for it.</p>
+    <p>The headline hit my feed: <strong>Laravel Rust</strong> had officially dropped in beta. My brain immediately spun up a pleasant fantasy. I already like writing Rust. I already live in <code>axum</code> for backend HTTP services. Surely, I thought, finally getting to experience the legendary Laravel ecosystem—routing, ORMs, queues, auth, durable workflows, all wrapped in Rust's zero-cost abstractions and compile-time guarantees—would be a dream come true. A real, opinionated, batteries-included Rust web framework! No more stitching together <code>tower</code> layers, <code>sqlx</code> or sea-query bindings, separate background job crates, and bespoke auth extractors from scratch before shipping a single real domain endpoint.</p>
+    <p>Then minute six arrived. Reality showed up with a clipboard and asked a very simple question.</p>
+
+    <hr>
+
+    <h3>Act II: The Blade Illusion (And the Decoupled Frontend Tax)</h3>
+    <p>In classic Laravel, one of the biggest selling points of the monolithic full-stack experience is server-rendered templating—most famously <strong>Blade</strong>. You can crank out UI views directly inside the framework without spinning up an entirely separate frontend build pipeline, bundler graph, and client-side state machine just to render a form.</p>
+    <p>So I checked: <em>Does Laravel Rust have Blade?</em></p>
+    <p>It does not. Instead, it leans into modern frontend integration like Inertia with React or Vue—meaning if you want a rich UI, you are still managing a separate frontend stack anyway.</p>
+    <p>Wait a second. Pause the <code>tokio</code> runtime and look at the architecture diagram.</p>
+    <p>If I am <strong>already</strong> going to maintain a decoupled frontend—say, React talking over JSON/REST/GraphQL/WebSockets to a backend service—then half of the "single cohesive monolith" magic evaporates on contact. Why trade a lean, composable <code>axum</code> service with explicit <code>Router</code>, <code>State</code>, and typed <code>Json</code> / <code>FromRequestParts</code> extractors for a massive opinionated framework when I am still doing separate frontend deployment and state management either way?</p>
+    <p>Even if Laravel Rust <em>had</em> shipped with Blade, the premise still hits a wall once you factor in how modern code actually gets written.</p>
+
+    <hr>
+
+    <h3>Act III: The AI Security Paradox (Or: Why "Bloat" Is a Weird Bet in the LLM Era)</h3>
+    <p>The pitch around Laravel Rust touches on an interesting thesis: software is increasingly written with AI assistance, and Rust's strict compiler, type system, and framework guardrails help keep things safe, structured, and reliable rather than letting code turn into unmaintainable slop.</p>
+    <p>On paper, that sounds neat. In practice, follow the logic one step further and it starts to creak.</p>
+
+    <h4>1. Why pay the framework-bloat tax if AI is writing the glue?</h4>
+    <p>Historically, heavy batteries-included frameworks earned their keep by saving <em>human</em> fingers and <em>human</em> memory from repetitive boilerplate. When an AI coding agent is doing heavy lifting—scaffolding routes, wiring middleware, generating validation schemas, setting up database queries, and writing tests—a giant framework's magic conventions, macro DSLs, and opinionated abstractions can actually become <em>more</em> surface area for hallucinated APIs, hidden control flow, and framework-specific quirks.</p>
+    <p>If I still have to host and build a separate frontend like React, I can just tell my AI assistant to build clean, idiomatic <code>axum</code> handlers, typed error enums (<code>IntoResponse</code>), parameterized queries, and explicit middleware layers. No heavy framework wrapper required.</p>
+
+    <h4>2. "Just use Laravel so AI makes it secure" isn't a magic spell</h4>
+    <p>Here is the core flaw in the security argument: <strong>you still have to prompt for security either way.</strong></p>
+    <p>Using Laravel doesn't magically make an LLM stop writing broken authorization checks, overly permissive CORS rules, weak token handling, or subtle business-logic flaws unless you explicitly specify security requirements, threat models, and invariants. And conversely, if you <em>do</em> explicitly instruct an AI to enforce strict authz, input validation, parameterized queries, rate limiting, secret hygiene, and safe error handling in <code>axum</code>—leveraging Rust's ownership rules and strong types—you get security-conscious code there too.</p>
+    <p>If you don't trust AI to write safe <code>axum</code> code without guardrails, why would you blindly trust AI to write safe Laravel Rust code without guardrails? The underlying model doesn't suddenly become omniscient just because the crate name has "Laravel" in it. A framework provides structure and primitives, sure—but security in real applications is an architectural and specification problem, not a logo sticker.</p>
+
+    <hr>
+
+    <h3>Act IV: My Verdict—Stick to What Works</h3>
+    <p>Beta software is exciting to watch from the sidelines, especially when a well-known ecosystem experiments in systems territory. Give credit where it's due: bringing ergonomic conventions and Rust performance together is an ambitious engineering experiment.</p>
+    <p>For my money, though, the math doesn't pencil out:</p>
+    <ul>
+      <li><strong>No Blade</strong> means I'm still wrangling a separate frontend like React anyway.</li>
+      <li><strong>AI-assisted workflows</strong> reduce the need to swallow heavy framework abstraction bloat just to get boilerplate out the door.</li>
+      <li><strong>Security requires explicit engineering and prompting</strong> regardless of framework—whether I'm wiring <code>axum</code> or anything else.</li>
+    </ul>
+    <p>So I'm passing on Laravel Rust. My <code>Cargo.toml</code> stays lean, my <code>axum</code> routes stay explicit, my React frontend stays separate, and my mental model stays completely under my own control.</p>
+  </main>
+</body>
+</html>
